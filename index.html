@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yılbaşı Organizasyonu: Mekan Teklifleri</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1c1b19;--mu:#6b6860;--bd:#e3e0d8;--ac:#b3261e;--acbg:#fbeceb;--ok:#1b6e3c;--okbg:#e5f4ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--card:#21201d;--tx:#f1efe9;--mu:#a19e95;--bd:#36342f;--ac:#ff8a80;--acbg:#3a2220;--ok:#7fd69b;--okbg:#1d3326}}
+:root[data-theme="dark"]{--bg:#161513;--card:#21201d;--tx:#f1efe9;--mu:#a19e95;--bd:#36342f;--ac:#ff8a80;--acbg:#3a2220;--ok:#7fd69b;--okbg:#1d3326}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px}
+.bar button{flex:1;padding:11px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.bar button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h2{margin:0;font-size:19px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ok);background:var(--okbg);padding:2px 8px;border-radius:99px;margin-top:4px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.links a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ac);background:var(--acbg);padding:7px 12px;border-radius:99px}
+.sec{margin-top:10px}
+.sec b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
+.sec div{white-space:pre-line}
+.note{font-size:13px;color:var(--mu);margin-top:16px}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px}
+th,td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--bd);min-width:170px;white-space:pre-line}
+th:first-child,td:first-child{position:sticky;left:0;min-width:84px;max-width:84px;background:var(--bg);color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-right:1px solid var(--bd)}
+thead th{font-size:15px;background:var(--card)}
+thead th:first-child{background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td a{color:var(--ac);font-weight:600}
+td.best{background:var(--okbg);color:var(--ok);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:12px;text-align:center;max-width:280px;margin-top:4px}
+.cal i{font-style:normal;color:var(--mu);font-weight:600;font-size:10px}
+.cal span{padding:4px 0;border-radius:6px;color:var(--mu);opacity:.4}
+.cal span.on{background:var(--okbg);color:var(--ok);border:1px solid var(--ok);opacity:1;font-weight:700}
+.cal span.ye{outline:1px dashed var(--ac);outline-offset:1px}
+.cl{font-size:12px;color:var(--mu);margin-top:6px}
+.mh{font-weight:700}
+.mb{font-size:13px;font-weight:600;color:var(--ac);text-decoration:none}
+.pl{margin:2px 0 0;padding:0;list-style:none}
+.pl li{position:relative;padding-left:22px;margin:3px 0;font-size:15px}
+.pl li.p::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+.pl li.m::before{content:"!";position:absolute;left:6px;color:var(--ac);font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Yılbaşı Organizasyonu</h1>
+<p class="sub">Mekan teklifleri: liste ya da karşılaştırmalı tablo olarak inceleyebilirsiniz.</p>
+<div class="bar">
+<button id="bL" class="on">Liste</button>
+<button id="bT">Karşılaştır</button>
+<button id="bR">Öneri</button>
+</div>
+<div id="list"></div>
+<div id="rec" class="hide"></div>
+<div id="cmp" class="hide"><div class="tw"><table id="tbl"></table></div><p class="note">En uygun fiyat yeşil ile işaretlidir. Tabloyu yana kaydırabilirsiniz.</p></div>
+</div>
+<script>
+// ÖRNEK VERİ: gerçek tekliflerle değiştirilecek
+var V=[
+{ad:"Bir Yarımada Lokantası",ig:"https://www.instagram.com/biryarimadalokantasi?jplx=MW9oa3pzdG5mb2J3",konum:"Beyoğlu",harita:"https://www.google.com/maps/search/?api=1&query=Bir+Yar%C4%B1mada+Lokantas%C4%B1+Bankalar+Caddesi+21+Beyo%C4%9Flu+Istanbul",fiyat:3200,fiyatNot:"kişi başı + %10 servis ücreti",menu:"Mezeler: Turşu, Fava, Kuru Cacık, Köz Patlıcan Salatası, Girit Ezme, Midye Dolma, Pancar Turşusu\nSalata: Roka Salatası\nAra sıcaklar: Mücver, Paçanga Böreği\nAna yemek: Levrek Fileto veya Köfte Tabağı\nTatlı: Muhallebili Pasta\nİçki: sınırlı paket, kişi başı 2 yerli içki (rakı, şarap veya bira)",eglence:"DJ müziği dahil",musait:[18,21,23,24],oneri:{arti:["Paylaşımlı fix menü: meze, salata, ara sıcak, ana yemek ve tatlı dahil","Sınırlı içki paketi ve DJ müziği fiyata dahil","4 farklı tarih seçeneği var"],eksi:["Servis ücreti eklenince kişi başı yaklaşık 3.520 ₺","İçki kişi başı 2 yerli içkiyle sınırlı"]}},
+{ad:"The Muhtar",ig:"https://www.instagram.com/themuhtarofficial/",konum:"Ataşehir",harita:"https://www.google.com/maps/search/?api=1&query=The+Muhtar+Barbaros+Ihlamur+Bulvar%C4%B1+No+3+Ata%C5%9Fehir+Istanbul",fiyat:3500,fiyatNot:"+ %20 KDV",menu:"Geceyi Başlatanlar: Mütebbel, Şantorini Fava, Antep Ezmesi, Kuru Cacık, Patlıcanlı Köpoğlu, Taze Otlu Peynir Ezmesi, Kavun & Ezine Peyniri\nMuhabbet ısınırken: Karides Güveç, Pastırmalı Paçanga Böreği, Etli İçli Köfte\nGecenin doyuran tarafı: Izgara Levrek veya Dana Madalyon\nSon söz: Çıtır Kabak\nMasaya eşlik edenler: 2 kişiye 35’lik, 4 kişiye 70’lik veya 6 kişiye 100’lük Yeni Rakı ya da Yeni Seri\nveya 2 kişiye 1 şişe şarap (4 kişiye 2 şişe)\nveya kişi başı 3 şişe bira",eglence:"DJ, darbuka, dans ve oryantal\nSaat: 19.30-01.00",musait:[15,21,28],oneri:{arti:["DJ, darbuka, dans ve oryantal ile en zengin program","Menüde rakı, şarap veya bira seçenekleri var","Akşam 19.30-01.00 arası net saat aralığı"],eksi:["%20 KDV eklenince fiyat yaklaşık 4.200 ₺ olur"]}},
+{ad:"Civarda",ig:"https://www.instagram.com/civarda_kurucesme/",konum:"Kuruçeşme",harita:"https://www.google.com/maps/search/?api=1&query=Civarda+Kuru%C3%A7e%C5%9Fme+Muallim+Naci+Caddesi+%C3%96ks%C3%BCz+%C3%87ocuk+Sk+7+Istanbul",fiyat:3600,fiyatNot:"KDV dahil. Cuma ve Cumartesi 3.900 ₺",menu:"Mezeler: Beyaz Peynir, Bademli Zaho, Tekmilli Fava, Humus, Muhammara, Havuç Tarator, Atom, Triokafteri, Kuzu Kulağı Cacık, Köz Patlıcan\nAra sıcaklar: Anne Patates, Çıtır Mantı, Çıtır Peynir Topları\nAna yemek: Izgara Köfte, Izgara Tavuk Şiş\nSalata: Peynirli Roka Salatası\nMevsim meyveleri\nİçecek: 2 kişi için 35’lik Yeni Rakı veya 4 kişi için 70’lik Yeni Rakı veya 2 kişi için 1 şişe şarap veya bira (kişi başı)\nNot: Rakı markası değişirse fiyat farkı uygulanır",eglence:"DJ performansı: 90’lar ve 2000’ler Türkçe pop\nProgram saati: 19:00-01:00",musait:[14,17,21,28,29],oneri:{arti:["En fazla tarih seçeneği (5 gün)","Fiyata KDV dahil, uygun tüm günlerde 3.600 ₺","Menüde rakı, şarap veya bira seçeneği dahil","DJ ile 90’lar ve 2000’ler Türkçe pop"],eksi:["Rakı markası değişirse fiyat farkı uygulanıyor"]}},
+{ad:"Atiye",ig:"https://www.instagram.com/atiye.bebek/",konum:"Bebek",harita:"https://www.google.com/maps/search/?api=1&query=Atiye+Bebek+Cevdet+Pa%C5%9Fa+Caddesi+15+Be%C5%9Fikta%C5%9F+Istanbul",fiyat:3400,fiyatNot:"+ %10 KDV",menu:"Mezeler: Çam Fıstığı ve Kuş Üzümlü Siciliano, Kuru Domates Soslu Ispanak Manca, Üç Biberli ve Erzincan Tulum Peynirli Tirokafteri, Otlu Kuru Cacıklı Fellah Köfte, İsli ve Kıtır Nohutlu Humus, Jalapenolu Közlenmiş Kızıl Pancar, Nar Ekşili Karamelize Soğan, Biberiye Yağlı Beyaz Peynir\nSıcaklar: Dinamit Karides, Kremalı ve Etli Pazı Sarma\nAna yemekler: Fırında Dana Kol (muskatlı patates püresi, arpacık soğanlı dana sos); Fırında Levrek (ızgara Yedikule marulu, ıspanaklı beşamel, beurre blanc sos); Izgara Köfte (firik pilavı, otlu yoğurt, kibrit patates)\nTatlı: Tahinli ve Beyaz Çikolatalı Profiterol\nAlkol: 4 kişi için 70cl rakı veya 2 adet 75cl şarap\nAlkol: 2 kişi için 35cl rakı veya 1 adet 75cl şarap",eglence:"DJ",musait:[7,8,9,28],oneri:{arti:["Üç ana yemek seçeneği var (dana kol, levrek, ızgara köfte)","Menüde rakı veya şarap seçenekleri dahil","DJ eşliğinde"],eksi:["KDV eklenince fiyat yaklaşık 3.740 ₺ olur","Uygun tarihler sadece 7, 8, 9 ve 28 Aralık"]}}
+];
+function bl(s){return s.split("\n").map(function(l){var i=l.indexOf(": ");return i>0&&i<30?'<strong class="mh">'+esc(l.slice(0,i+1))+'</strong>'+esc(l.slice(i+1)):esc(l)}).join("\n")}
+function mnu(s,n){n=n||5;var a=s.split("\n");if(a.length<=n)return bl(s);var t='Daha fazla göster ('+(a.length-n)+' satır)';return bl(a.slice(0,n).join("\n"))+'<span class="more hide">\n'+bl(a.slice(n).join("\n"))+'</span>\n<a href="#" class="mb" data-t="'+t+'" onclick="return tg(this)">'+t+'</a>'}
+function tg(a){var h=a.previousElementSibling.classList.toggle("hide");a.textContent=h?a.dataset.t:'Daha az göster';return false}
+function cal(v){var off=(new Date(2026,11,1).getDay()+6)%7,m=v.musait||[],h='<div class="cal">';["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].forEach(function(g){h+="<i>"+g+"</i>"});for(var i=0;i<off;i++)h+="<span style='visibility:hidden'>.</span>";for(var d=1;d<=31;d++)h+='<span class="'+(m.indexOf(d)>-1?"on":"")+""+'">'+d+"</span>";return h+'</div><div class="cl">Aralık 2026. Yeşil: uygun gün</div>'}
+function tl(n){return n.toLocaleString("tr-TR")+" ₺"}
+var min=Math.min.apply(null,V.map(function(v){return v.fiyat}));
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+document.getElementById("list").innerHTML=V.map(function(v){
+return '<div class="card"><div class="top"><div><h2>'+esc(v.ad)+'</h2>'+(v.fiyat===min&&V.length>1?'<span class="tag">En uygun fiyat</span>':'')+(v.oneri&&v.oneri.sec?' <span class="tag" style="color:var(--ac);background:var(--acbg)">★ Önerilen</span>':'')+'</div><div style="text-align:right;max-width:50%"><div class="price">'+tl(v.fiyat)+'</div><div class="sub" style="margin:0;font-size:13px">'+esc(v.fiyatNot||"")+'</div></div></div>'+
+'<div class="links"><a href="'+esc(v.ig)+'" target="_blank" rel="noopener">Instagram</a><a href="'+esc(v.harita)+'" target="_blank" rel="noopener">Haritada aç</a></div>'+
+'<div class="sec"><b>Konum</b><div>'+esc(v.konum)+'</div></div>'+
+'<div class="sec"><b>Menü</b><div>'+mnu(v.menu)+'</div></div>'+
+'<div class="sec"><b>Eğlence</b><div>'+esc(v.eglence)+'</div></div>'+
+'<div class="sec"><b>Uygun takvim</b>'+cal(v)+'</div></div>'}).join("");
+var rows=[["Mekan",function(v){return esc(v.ad)}],
+["Fiyat",function(v){return tl(v.fiyat)+"\n"+esc(v.fiyatNot||"")}],
+["Konum",function(v){return esc(v.konum)+'\n<a href="'+esc(v.harita)+'" target="_blank" rel="noopener">Harita</a>'}],
+["Instagram",function(v){return '<a href="'+esc(v.ig)+'" target="_blank" rel="noopener">Profili aç</a>'}],
+["Menü",function(v){return mnu(v.menu,3)}],["Eğlence",function(v){return esc(v.eglence)}],
+["Uygun tarih",function(v){var m=(v.musait||[]).slice().sort(function(a,b){return a-b});return m.length?m.join(", ")+" Aralık":"Uygun tarih yok"}]];
+var h="<thead><tr><th></th>"+V.map(function(v){return "<th>"+esc(v.ad)+(v.oneri&&v.oneri.sec?"<br><small style='color:var(--ac)'>★ Önerilen</small>":"")+"</th>"}).join("")+"</tr></thead><tbody>";
+rows.slice(1).forEach(function(r){h+="<tr><td>"+r[0]+"</td>"+V.map(function(v){return '<td'+(r[0]==="Fiyat"&&v.fiyat===min&&V.length>1?' class="best"':'')+'>'+r[1](v)+"</td>"}).join("")+"</tr>"});
+document.getElementById("tbl").innerHTML=h+"</tbody>";
+var R={ozet:"Dört teklif fiyat ve program açısından ayrışıyor: Bir Yarımada Lokantası yaklaşık 3.520 ₺ (servis dahil) ile en uygun, Civarda 3.600 ₺ (KDV dahil), Atiye yaklaşık 3.740 ₺ (KDV dahil) ve The Muhtar yaklaşık 4.200 ₺ (KDV dahil). Program tarafında The Muhtar DJ’in yanında darbuka, dans ve oryantal sunuyor; diğerlerinde DJ var. Dört mekanın ortak uygun tarihi yok: 21 Aralık Bir Yarımada, The Muhtar ve Civarda’da, 28 Aralık The Muhtar, Civarda ve Atiye’de uygun. En esnek tarih seçeneği Civarda’da (5 gün)."};
+function li(a,c){return (a||[]).map(function(x){return '<li class="'+c+'">'+esc(x)+'</li>'}).join("")}
+document.getElementById("rec").innerHTML='<div class="card"><h2>Öneri özeti</h2><div class="sec"><div>'+esc(R.ozet)+'</div></div></div>'+V.map(function(v){var o=v.oneri||{};return '<div class="card"><div class="top"><h2>'+esc(v.ad)+'</h2>'+(o.sec?'<span class="tag" style="color:var(--ac);background:var(--acbg)">★ Önerilen</span>':'')+'</div><div class="sec"><b>Artılar</b><ul class="pl">'+li(o.arti,"p")+'</ul></div><div class="sec"><b>Dikkat edilecekler</b><ul class="pl">'+li(o.eksi,"m")+'</ul></div></div>'}).join("")+'<p class="note">Bu bölüm, tekliflerdeki bilgilere dayanan bir değerlendirmedir. Karar size aittir.</p>';
+function show(t){var ids={l:"list",t:"cmp",r:"rec"},bs={l:"bL",t:"bT",r:"bR"};for(var k in ids){document.getElementById(ids[k]).classList.toggle("hide",k!==t);document.getElementById(bs[k]).classList.toggle("on",k===t)}window.scrollTo(0,0)}
+document.getElementById("bL").onclick=function(){show("l")};
+document.getElementById("bT").onclick=function(){show("t")};
+document.getElementById("bR").onclick=function(){show("r")};
+</script>
+</body>
+</html>
